@@ -1,0 +1,66 @@
+.homepage-background {
+    background-image: url('../assets/homepagenelogatDesktop.png');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    min-height: 180vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-sus {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    min-height: 90vh;
+}
+
+.hero-logo {
+    width: 200px;
+}
+
+.hero-title {
+    margin: 0;
+    font-size: 90px;
+    letter-spacing: 4px;
+    color: #202020;
+    font-family: "Finger Paint", sans-serif;
+}
+
+.banda-albastra {
+    background-color: #2B4ED6;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    padding: 60px 20px;
+    align-items: center;
+}
+
+.banda-albastra p {
+    margin: 0;
+    max-width: 1200px;
+}
+
+.hero-jos {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.footer {
+    display: flex;
+    gap: 25px;
+    padding-bottom: 30px;
+}
+
+.footer img {
+    height: 30px;
+}

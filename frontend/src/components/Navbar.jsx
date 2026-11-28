@@ -1,7 +1,7 @@
 import './Navbar.css'
 import logo from '../assets/logo.svg'
 
-function Navbar({paginaCurenta}) {
+function Navbar({ paginaCurenta, esteLogat }) {
     return (
         <div className="header">
             <div className="logogroup">
@@ -10,8 +10,18 @@ function Navbar({paginaCurenta}) {
             </div>
             <div className="nav-links">
                 <a href="#">Search</a>
-                <a href="#" className={paginaCurenta === 'login' ? 'active' : ''}>Login</a>
-                <a href="#" className={paginaCurenta === 'register' ? 'active' : ''}>Register</a>
+                {esteLogat ? (
+                    <>
+                        <a href="#" className={paginaCurenta === 'profil' ? 'active' : ''}>Profil</a>
+                        <a href="#">Logout</a>
+                    </>
+                ) : (
+                    <>
+                        <a href="#" className={paginaCurenta === 'login' ? 'active' : ''}>Login</a>
+                        <a href="#" className={paginaCurenta === 'register' ? 'active' : ''}>Register</a>
+                    </>
+                )}
+                
             </div>
         </div>
     )

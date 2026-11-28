@@ -1,12 +1,12 @@
 import './App.css'
 import Signin from './pages/Signin'
-import Signup from './pages/Signup' 
-
+import Signup from './pages/Signup'
+import Homepage from  './pages/Homepage'
 
 function App() {
   return (
     <div>
-        <Signup/>
+        <Homepage esteLogat={false}/>
     </div>
   )
 }
