@@ -1,1 +1,39 @@
+.signup-card {
+    background-color: #2B4ED6;
+    width: 500px;
+    height: 600px;
+    border-radius: 20px;
+    color: white;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    box-shadow: 10px 10px 12px rgba(0, 0, 0, 0.3);
+}
 
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 80%;
+}
+
+.signup-form button {
+    background-color: #322E33;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 60px;
+    font-size: 16px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+    align-self: center;
+}
+
+.signup-form button:hover {
+    background-color: #464147;
+}
