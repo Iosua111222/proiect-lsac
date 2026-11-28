@@ -1,19 +1,12 @@
 import './App.css'
-import BlocAlbastru from './pages/BlocAlbastru'
+import Signin from './pages/Signin'
+import Signup from './pages/Signup' 
+
 
 function App() {
   return (
     <div>
-
-      <h1 className="header">Vlog IT</h1>
-
-      <div className="centru">
-
-        <BlocAlbastru>
-          
-        </BlocAlbastru>
-
-      </div>
+        <Signup/>
     </div>
   )
 }

@@ -1,0 +1,38 @@
+.header {
+    background-color: #2B4ED6;
+    border-bottom-right-radius: 25px;
+    border-bottom-left-radius: 25px;
+    padding: 0 40px;
+    color: white;
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links a.active {
+    border: 1px solid white;
+    border-radius: 3px;
+    padding: 2px 6px;
+}
+
+.logo {
+    height: 30px;
+}
+
+.logogroup {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}

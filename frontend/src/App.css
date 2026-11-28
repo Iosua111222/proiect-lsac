@@ -1,26 +1,3 @@
-.header {
-  background-color: #2B4ED6;
-  height: 60px;
-  border-bottom-right-radius: 25px;
-  border-bottom-left-radius: 25px;
-  padding: 5px;
-  color: white;
-  height: 5vh;
-}
 
-.centru {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 95vh;
-}
 
-.cutie {
-  background-color: #2B4ED6;
-  width: 500px;
-  height: 600px;
-  border-radius: 20px;
-  color: white;
-  padding: 30px;
-  text-align: center;
-}
+

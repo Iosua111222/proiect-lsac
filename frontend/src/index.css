@@ -1,11 +1,15 @@
 * {
-  margin: 0px;
-  padding: 0px;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
 }
 
 body {
-  background-color: white;
-  color: black;
+    background-color: white;
+    color: black;
+    font-family: 'Montserrat', sans-serif;
+}
+
+input, button {
+    font-family: inherit;
 }
