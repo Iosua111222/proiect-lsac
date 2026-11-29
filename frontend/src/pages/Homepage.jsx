@@ -1,13 +1,11 @@
 import Navbar from "../components/Navbar"
 import './Homepage.css'
 
-import youtube from '../assets/youtube.svg'
-import instagram from '../assets/instagram.svg'
-import facebook from '../assets/facebook.svg'
-import twitch from '../assets/twitch.svg'
+import youtube from '../assets/socialmedia/youtube.svg'
+import instagram from '../assets/socialmedia/instagram.svg'
+import facebook from '../assets/socialmedia/facebook.svg'
+import twitch from '../assets/socialmedia/twitch.svg'
 import itvlogs from '../assets/it-vlogs.svg'
-
-
 
 function Homepage({ esteLogat }) {
     return (

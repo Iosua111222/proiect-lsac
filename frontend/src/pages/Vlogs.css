@@ -1,0 +1,104 @@
+.vlogs-background {
+    background-image: url('../assets/fundal-signin.png');
+    background-size: cover;
+    min-height: 95vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5vh;
+    padding: 70px 10px;
+}
+
+.search-bar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    max-width: 90%;
+    width: 500px;
+    background-color: #D9D9D9;
+    border: 2px solid #3F3F3F;
+    border-radius: 40px;
+    padding: 10px 10px;
+}
+
+.search-bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    font-size: 16px;
+}
+
+.vlogs-layout {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 40px;
+    width: 100%;
+    max-width: 90%;
+}
+
+.vlogs-main {
+    display: flex;
+    flex-direction: column;
+    flex: 2;
+    background-color: #2B4ED6;
+    color: white;
+    border-radius: 20px;
+    padding: 60px 60px;
+    gap: 40px;
+    min-height: 70vh;
+}
+
+.filters-button {
+    align-self: flex-end;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    font-size: 20px;
+    background-color: #4D4D4D;
+    border: none;
+    padding: 10px 10px;
+    border-radius: 10px;
+    box-shadow: 4px 4px 6px rgba(0,0,0,0.3);
+    cursor: pointer;
+}
+
+.filters-button img {
+    height: 25px;
+}
+
+.vlogs-main h2 {
+    margin: 0;
+    text-align: center;
+    font-size: 30px;
+}
+
+.vlogs-side-bar {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    background-color: #08446E;
+    color: white;
+    border-radius: 20px;
+    padding: 40px 20px;
+    gap: 50px;
+}
+
+.vlogs-side-bar h2 {
+    margin: 0;
+    text-align: center;
+}
+
+.vlogs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 20px;
+}
+
+.most-liked-list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}

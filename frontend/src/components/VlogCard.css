@@ -1,0 +1,61 @@
+.vlog-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.vlog-thumbnail {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.vlog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.vlog-title {
+    font-size: 32px;
+    font-weight: 500;
+}
+
+.vlog-likes {
+    display: flex;
+    flex-direction: row;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 3px;
+}
+
+.vlog-likes img {
+    height: 20px;
+}
+
+.vlog-views {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.vlog-tags {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    font-weight: 600;
+    gap: 10px;
+}
+
+.chenar-tag {
+    display: flex;
+    justify-content: center;
+    background-color: #4D4D4D;
+    padding: 8px 10px;
+    border-radius: 5px;
+    min-width: 100px;
+    box-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+}
