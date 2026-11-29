@@ -1,0 +1,222 @@
+Filtrarea combinată din captura trimisă funcționează corect (`"ma"` în `Search` + `"a"` în `FILTER BY TAGS` lasă afișat doar cardul care respectă ambele condiții).
+
+Mai jos ai documentația completă în format Markdown, pe care o poți salva într-un fișier dedicat (de ex. `frontend/src/pages/VLOGS_README.md`) sau adăuga în `README.md`-ul proiectului:
+
+```markdown
+# Pagina `Vlogs` — Documentație tehnică
+
+Documentație pentru structura, logica React și stilizarea paginii de vloguri (`VLOGURI IT` + `MOST LIKED`).
+
+---
+
+## 1. Fișiere implicate
+
+| Fișier | Rol |
+| :--- | :--- |
+| `frontend/src/pages/Vlogs.jsx` | Pagina principală: stări (`useState`), datele vlogurilor, logica de filtrare (titlu + tag-uri), popup-ul de filtre și randarea listelor. |
+| `frontend/src/pages/Vlogs.css` | Layout-ul paginii (Grid pe 2 coloane pentru `VLOGURI IT`, Flexbox pe coloană pentru `MOST LIKED`) și poziționarea plutitoare a popup-ului `FILTER BY TAGS`. |
+| `frontend/src/components/VlogCard.jsx` | Componentă reutilizabilă care afișează un singur card (thumbnail, titlu, like-uri, views, lista de tag-uri) pe baza props-urilor primite. |
+| `frontend/src/components/VlogCard.css` | Stilizarea internă a cardului și a etichetelor `.chenar-tag`. |
+
+---
+
+## 2. Structura datelor (Mock Data)
+
+Temporar, datele sunt păstrate în două array-uri de obiecte (`vloguri` și `mostLiked`) definite în `Vlogs.jsx`. Fiecare obiect are aceeași structură pe care o va returna ulterior backend-ul (MongoDB):
+
+```js
+{
+    id: 1,                      // identificator unic (folosit la atributul key)
+    thumbnail: thumb1,          // imagine importată
+    title: "Titlu vlog",        // string — filtrat din bara Search
+    likes: 100,                 // număr
+    views: 200,                 // număr
+    tags: ["IT", "SEDINTA"]     // array de string-uri — filtrat din FILTER BY TAGS
+}
+
+```
+
+---
+
+## 3. Stările React (`useState`)
+
+React re-randează (redesenează) componenta doar atunci când o valoare salvată cu `useState` se modifică prin funcția ei `set...`. Pagina `Vlogs` folosește 3 stări:
+
+```jsx
+const [arataFiltre, setArataFiltre] = useState(false) // true = popup deschis, false = închis
+const [textIntrodus, setTextIntrodus] = useState("")  // textul tastat în bara Search (sus)
+const [tagIntrodus, setTagIntrodus] = useState("")    // textul tastat în FILTER BY TAGS (popup)
+
+```
+
+### Cum sunt legate input-urile de stare (Controlled Inputs)
+
+Fiecare `<input>` are două atribute obligatorii ca React să știe în timp real ce tastează utilizatorul:
+
+```jsx
+<input
+    type="text"
+    value={textIntrodus}
+    onChange={(e) => setTextIntrodus(e.target.value)}
+/>
+
+```
+
+* `value={textIntrodus}` — forțează input-ul să afișeze exact valoarea din starea React.
+* `onChange` — se declanșează la fiecare tastă apăsată sau ștearsă.
+* `e` — obiectul eveniment (*event*) trimis de browser.
+* `e.target` — elementul `<input>` în care s-a scris.
+* `e.target.value` — textul curent din acel `<input>`.
+
+---
+
+## 4. Logica de filtrare combinată (Titlu + Tag-uri)
+
+Înainte de `return`, lista `vloguri` nu este modificată direct; se creează o listă nouă (`vloguriFiltrate`) folosind `.filter()`:
+
+```js
+const vloguriFiltrate = vloguri.filter((vlog) => {
+    const potrivireNume = vlog.title
+        .toLowerCase()
+        .includes(textIntrodus.toLowerCase())
+
+    const potrivireTag =
+        tagIntrodus === "" ||
+        vlog.tags.some((tag) =>
+            tag.toLowerCase().includes(tagIntrodus.toLowerCase())
+        )
+
+    return potrivireNume && potrivireTag
+})
+
+```
+
+### Cum funcționează pas cu pas
+
+1. **`.filter((vlog) => { ... })`**
+* Parcurge fiecare obiect `vlog` din vectorul `vloguri`.
+* Dacă blocul returnează `true`, obiectul rămâne în `vloguriFiltrate`; dacă returnează `false`, este exclus.
+* Pentru că folosim acolade `{ }`, cuvântul cheie **`return` este obligatoriu** (altfel rezultatul este `undefined` și lista rămâne goală).
+
+
+2. **Filtrarea după titlu (`potrivireNume`)**
+* `vlog.title` este un singur `string`.
+* `.toLowerCase()` transformă atât titlul, cât și `textIntrodus` în litere mici, astfel încât căutarea să ignore majusculele (`"TEAM"` găsește `"teambuilding"`).
+* `.includes(...)` verifică dacă textul căutat apare oriunde în titlu (similar cu `strstr` din C).
+* Când `textIntrodus` este `""` (bară goală), `.includes("")` returnează întotdeauna `true`, deci se afișează toate vlogurile.
+
+
+3. **Filtrarea după tag-uri (`potrivireTag`)**
+* `vlog.tags` este un **array de string-uri** (ex. `["IT", "HACKATHON", "CODE"]`), nu un simplu text, deci nu se poate apela `.toLowerCase()` direct pe el.
+* **`.some((tag) => ...)`** parcurge tag-urile vlogului și returnează `true` dacă **cel puțin un tag** conține textul din `tagIntrodus` (indiferent de litere mari/mici).
+* **`tagIntrodus === "" || ...`** este o plasă de siguranță: când câmpul de tag-uri este gol, condiția devine direct `true` (inclusiv pentru un vlog care nu ar avea niciun tag `tags: []`). Operatorul `===` verifică egalitatea strictă (valoare + tip).
+
+
+4. **Combinarea filtrelor (`return potrivireNume && potrivireTag`)**
+* Operatorul `&&` (ȘI logic) cere ca **ambele** condiții să fie adevărate simultan.
+* Dacă scrii în ambele câmpuri, rămân doar vlogurile care se potrivesc și la titlu, și la tag.
+
+
+
+### Greșeli frecvente de evitat la filtrare
+
+* **Lipsa parantezelor `()` la `.toLowerCase()`:** scrierea `textIntrodus.toLowerCase` fără `()` pasează funcția în sine către `.includes()`, nu textul rezultat, iar lista devine goală.
+* **Paranteze neînchise la `.some(...)`:** expresia `.some((tag) => tag.toLowerCase().includes(tagIntrodus.toLowerCase()))` are **3 paranteze** la final: una pentru `toLowerCase()`, una pentru `includes(...)` și una pentru `some(...)`.
+
+---
+
+## 5. Afișarea cardurilor cu `.map()` și rolul lui `key`
+
+În JSX, afișăm `vloguriFiltrate` (nu vectorul original `vloguri`) în interiorul containerului `.vlogs-grid`:
+
+```jsx
+<div className='vlogs-grid'>
+    {vloguriFiltrate.map((vlog) => (
+        <VlogCard key="{vlog.id}" likes="{vlog.likes}" tags="{vlog.tags}" thumbnail="{vlog.thumbnail}" title="{vlog.title}" views="{vlog.views}"/>
+    ))}
+</div>
+
+```
+
+* **Containerul exterior (`<div className='vlogs-grid'>`)** stă **în afara** lui `.map()` ca să apară o singură dată și să grupeze cardurile în grila CSS fără să afecteze titlul `<h2>` sau butonul `Filters`.
+* **Parametrul `vlog**` reprezintă obiectul curent la fiecare iterație (ca `v[i]` într-un `for` din C), iar proprietățile lui se citesc cu punct (`vlog.title`, `vlog.tags` etc.).
+* **Atributul `key={vlog.id}**` este folosit intern exclusiv de React pentru a identifica unic fiecare card când lista se filtrează sau se modifică. Nu ajunge ca prop în funcția `VlogCard({ thumbnail, title, likes, views, tags })`.
+
+---
+
+## 6. Butonul `Filters` și popup-ul condiționat
+
+```jsx
+<div className='filtre-edit'>
+    <button
+        type="button"
+        className='filters-button'
+        onClick={() => setArataFiltre(!arataFiltre)}
+    >
+        <img src={filter} />
+        Filters
+    </button>
+
+    {arataFiltre && (
+        <div className='caseta-filtre'>
+            <p>FILTER BY TAGS</p>
+            <input
+                type='text'
+                placeholder='Search...'
+                value={tagIntrodus}
+                onChange={(e) => setTagIntrodus(e.target.value)}
+            />
+        </div>
+    )}
+</div>
+
+```
+
+* **De ce este obligatoriu `() =>` în `onClick`:**
+* `onClick={() => setArataFiltre(!arataFiltre)}` creează o funcție pe care React o păstrează în memorie și o rulează **abia la click**.
+* Fără `() =>` (`onClick={setArataFiltre(!arataFiltre)}`), JavaScript execută apelul **imediat la încărcarea paginii**, schimbă starea, forțează re-randarea componentei și intră într-o buclă infinită (`Too many re-renders`).
+
+
+* **`!arataFiltre`** inversează valoarea booleană (`false` ↔ `true`), făcând același buton să deschidă și să închidă caseta.
+* **Randarea condiționată `{arataFiltre && ( ... )}`:** blocul `<div className='caseta-filtre'>` este inserat în pagină doar când `arataFiltre` este `true`.
+
+---
+
+## 7. Reguli CSS importante pe această pagină
+
+* **Grila pe 2 coloane (`.vlogs-grid`):**
+```css
+.vlogs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 coloane egale */
+    gap: 40px 20px;                        /* 40px între rânduri, 20px între coloane */
+}
+
+```
+
+
+* **`gap` funcționează doar pe `flex` sau `grid`:** pe `.most-liked-list` a fost necesar `display: flex; flex-direction: column;` pentru ca `gap: 40px;` să aibă efect.
+* **Popup plutitor peste carduri (fără să le împingă în jos):**
+* Părintele `.filtre-edit` are `position: relative;` (devine sistem de coordonate / ancoră) și `align-self: flex-end;` (aliniază blocul la dreapta).
+* Copilul `.caseta-filtre` are `position: absolute; top: 100%; right: 0; z-index: 10;` (scoate popup-ul din fluxul paginii, îl lipește imediat sub buton pe marginea dreaptă și îl ține deasupra cardurilor).
+
+
+* **Reguli de sintaxă `box-shadow` și `font-weight`:**
+* În `rgba(0, 0, 0, 0.5)` separatorul zecimal este **punct (`.`)**, nu virgulă.
+* Pentru umbră egală pe toate cele 4 laturi: `box-shadow: 0px 0px blur spread rgba(...)` (cu culoare explicită; fără culoare, browserul preia `color`-ul elementului).
+* `font-weight` acceptă doar numere fără `px` (ex. `500`, `600`).
+
+
+
+---
+
+## 8. Ce se schimbă la conectarea cu Backend-ul (Express + MongoDB)
+
+Toată logica de filtrare (`vloguriFiltrate`), randarea `.map()` și componenta `<VlogCard>` **rămân neschimbate**. Se modifică doar sursa datelor:
+
+* Array-ul fix `const vloguri = [...]` va fi înlocuit cu un `useState([])` populat printr-un request `fetch` către API-ul backend.
+* Lista `mostLiked` va fi derivată din aceleași vloguri sortate descrescător după `likes` (sau preluată direct de pe o rută dedicată din backend).
+
+```
+
+```

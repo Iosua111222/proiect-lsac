@@ -8,7 +8,13 @@ import Navbar from '../components/Navbar'
 import search from '../assets/search.svg'
 import filter from '../assets/filter.svg'
 
+import { useState } from 'react'
+
 function Vlogs({ esteLogat }) {
+    const [arataFiltre, setArataFiltre] = useState(false)
+    const [textIntrodus, setTextIntrodus] = useState("")
+    const [tagIntrodus, setTagIntrodus] = useState("")
+
     const vloguri = [
         {
             id: 1,
@@ -63,6 +69,11 @@ function Vlogs({ esteLogat }) {
         }
     ]
 
+    const vloguriFiltrate = vloguri.filter((vlog) => {
+        const potrivireNume = vlog.title.toLowerCase().includes(textIntrodus.toLowerCase())
+        const potrivireTag = tagIntrodus === "" || vlog.tags.some((tag) => tag.toLowerCase().includes(tagIntrodus.toLowerCase()))
+        return potrivireNume && potrivireTag
+    })
 
     return (
         <div>
@@ -71,7 +82,7 @@ function Vlogs({ esteLogat }) {
             <div className='vlogs-background'>
 
                 <div className='search-bar'>
-                    <input type="text" placeholder="Search" ></input>
+                    <input type="text" placeholder="Search" value={textIntrodus} onChange={(e) => setTextIntrodus(e.target.value)}></input>
                     <img src={search}></img>
                 </div>
 
@@ -79,12 +90,24 @@ function Vlogs({ esteLogat }) {
 
                     <section className='vlogs-main'>
                         <h2>VLOGURI IT</h2>
-                        <button type="button" className='filters-button'>
-                            <img src={filter}></img>
-                            Filters
-                        </button>
+
+                        <div className='filtre-edit'>
+
+                            <button type="button" className='filters-button' onClick={() => setArataFiltre(!arataFiltre)}>
+                                <img src={filter}></img>
+                                Filters
+                            </button>
+                            {arataFiltre && (
+                                <div className='caseta-filtre'>
+                                    <p>FILTER BY TAGS</p>
+                                    <input type='text' placeholder='Search...' value={tagIntrodus} onChange={(e) => setTagIntrodus(e.target.value)}></input>
+                                </div>
+                            )}
+
+                        </div>
+
                         <div className='vlogs-grid'>
-                            {vloguri.map((vlog) => (
+                            {vloguriFiltrate.map((vlog) => (
                                 <VlogCard
                                     key={vlog.id}
                                     thumbnail={vlog.thumbnail}
