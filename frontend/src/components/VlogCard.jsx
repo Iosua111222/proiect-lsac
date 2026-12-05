@@ -2,10 +2,10 @@ import './VlogCard.css'
 
 import like from '../assets/like.svg'
 
-function VlogCard({thumbnail, title, likes, views, tags}) {
+function VlogCard({thumbnail, title, likes, views, tags, onClick}) {
     return(
 
-        <div className='vlog-card'> 
+        <div className='vlog-card' onClick={onClick}> 
 
             <img src={thumbnail} alt={title} className='vlog-thumbnail'></img>
             <div className='vlog-header'>

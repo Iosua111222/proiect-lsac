@@ -1,6 +1,7 @@
 import './Vlogs.css'
 
 import VlogCard from '../components/VlogCard'
+import VlogModal from '../components/VlogModal'
 import thumb1 from '../assets/thumb1.png'
 import thumb2 from '../assets/thumb2.png'
 import thumb3 from '../assets/thumb3.png'
@@ -14,6 +15,7 @@ function Vlogs({ esteLogat }) {
     const [arataFiltre, setArataFiltre] = useState(false)
     const [textIntrodus, setTextIntrodus] = useState("")
     const [tagIntrodus, setTagIntrodus] = useState("")
+    const [vlogSelectat, setVlogSelectat] = useState(null)
 
     const vloguri = [
         {
@@ -22,7 +24,9 @@ function Vlogs({ esteLogat }) {
             title: "ASSESMENT CENTER VLOG IT #1",
             likes: 100,
             views: 200,
-            tags: ["IT", "SEDINTA"]
+            tags: ["IT", "SEDINTA"],
+            postedAt: "12h ago",
+            description: "Primul vlog din seria Assessment Center, direct de la sedinta de pregatire cu echipa IT."
         },
         {
             id: 2,
@@ -30,7 +34,9 @@ function Vlogs({ esteLogat }) {
             title: "Cel mai smecher mentor",
             likes: 30,
             views: 200,
-            tags: ["AURA"]
+            tags: ["AURA"],
+            postedAt: "1d ago",
+            description: "Cele mai bune momente si sfaturi de la mentoratul din cadrul probei tehnice."
         },
         {
             id: 3,
@@ -38,7 +44,9 @@ function Vlogs({ esteLogat }) {
             title: "HACKATHON LSAC VLOG IT #3",
             likes: 85,
             views: 450,
-            tags: ["IT", "HACKATHON", "CODE"]
+            tags: ["IT", "HACKATHON", "CODE"],
+            postedAt: "2d ago",
+            description: "24 de ore de cod, cafea si debugging la hackathon-ul organizat de LSAC."
         },
         {
             id: 4,
@@ -46,7 +54,9 @@ function Vlogs({ esteLogat }) {
             title: "TEAMBUILDING VLOG IT #4",
             likes: 120,
             views: 600,
-            tags: ["IT", "FUN", "LSAC"]
+            tags: ["IT", "FUN", "LSAC"],
+            postedAt: "4d ago",
+            description: "Rezumatul weekend-ului de teambuilding cu activitati si jocuri de echipa."
         }
     ]
 
@@ -57,7 +67,9 @@ function Vlogs({ esteLogat }) {
             title: "RAFFA & HAMPI VS USAIN BOLT VLOG IT #66",
             likes: 300,
             views: 1000,
-            tags: ["IT", "SPORT", "Raffa", "Hampi"]
+            tags: ["IT", "SPORT", "Raffa", "Hampi"],
+            postedAt: "3d ago",
+            description: "Cursa de viteza legendara filmata in campus, cu cele mai intense momente ale zilei."
         },
         {
             id: 102,
@@ -65,7 +77,9 @@ function Vlogs({ esteLogat }) {
             title: "TEAMBUILDING VLOG IT #4",
             likes: 120,
             views: 600,
-            tags: ["IT", "FUN", "LSAC"]
+            tags: ["IT", "FUN", "LSAC"],
+            postedAt: "4d ago",
+            description: "Rezumatul weekend-ului de teambuilding cu activitati si jocuri de echipa."
         }
     ]
 
@@ -115,6 +129,7 @@ function Vlogs({ esteLogat }) {
                                     likes={vlog.likes}
                                     views={vlog.views}
                                     tags={vlog.tags}
+                                    onClick={() => setVlogSelectat(vlog)}
                                 ></VlogCard>
                             ))}
                         </div>
@@ -131,6 +146,7 @@ function Vlogs({ esteLogat }) {
                                     likes={vlog.likes}
                                     views={vlog.views}
                                     tags={vlog.tags}
+                                    onClick={() => setVlogSelectat(vlog)}
                                 ></VlogCard>
                             ))}
                         </div>
@@ -138,6 +154,10 @@ function Vlogs({ esteLogat }) {
                 </div>
 
             </div>
+
+            {vlogSelectat && (
+                <VlogModal vlog={vlogSelectat} onClose={() => setVlogSelectat(null)}></VlogModal>
+            )}
 
         </div>
     )

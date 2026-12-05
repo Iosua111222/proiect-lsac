@@ -1,0 +1,110 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-box {
+    background-color: #2B4ED6;
+    border-radius: 20px;
+    padding: 20px;
+    position: relative;
+    display: flex;
+    gap: 30px;
+    color: white;
+    width: 100%;
+    max-width: 1000px;
+    box-sizing: border-box;
+    min-height: 360px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+.modal-upload-zone {
+    background-color: #4469FF;
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+}
+
+.upload-video {
+    border: 1px solid white;
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: white;
+    padding: 10px;
+    border-radius: 15px;
+    gap: 10px;
+}
+
+.vlog-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 30px 0px;
+    flex: 1;
+}
+
+.modal-field {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 1);
+    gap: 5px;
+}
+
+.modal-field input {
+    background-color: transparent;
+    border: none;
+    outline: none;
+    flex: 1;
+    color: white;
+    font-size: 16px;
+}
+
+.submit-vlog-post {
+    background-color: #322E33;
+    padding: 10px 40px;
+    border: none;
+    border-radius: 20px;
+    font-size: 20px;
+    align-self: center;
+    margin: 30px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+}
+
+.modal-message {
+    text-align: center;
+    margin: 0;
+    font-size: 16px;
+}
+
+/* box-sizing controlează cum calculează browserul lățimea (width) și înălțimea (height) totală a unui element atunci când acesta are padding (spațiu interior) și border (bordură). Diferența dintre cele două valori posibile box-sizing: content-box;
+(valoarea implicită a browserului, dacă nu scrii nimic) width și height se aplică doar zonei de conținut din interior. Orice padding și border se adună peste lățimea setată,
+mărind cutia pe dinafară. box-sizing: border-box;
+
+width și height reprezintă dimensiunea totală,
+finală a cutiei. Browserul include padding-ul și border-ul în interiorul acelei dimensiuni,
+micșorând automat zona de conținut ca să încapă totul exact în lățimea cerută. */

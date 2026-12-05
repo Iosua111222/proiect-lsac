@@ -1,0 +1,175 @@
+.profile-background {
+    background-image: url('../assets/fundal-signin.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: calc(100vh - 70px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 24px;
+    box-sizing: border-box;
+}
+
+.profile-container {
+    background-color: #2B4ED6;
+    border-radius: 25px;
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 50px 50px;
+    box-sizing: border-box;
+    color: #FFFFFF;
+    gap: 30px;
+    box-shadow: 0px 0px 25px rgba(0, 0, 0, 0.3);
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.profile-header>img {
+    width: 130px;
+    height: 130px;
+    background-color: #D9D9D9;
+    border-radius: 50%;
+    padding: 36px;
+    box-sizing: border-box;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.profile-info h1 {
+    margin: 0;
+    font-size: 38px;
+}
+
+.profile-stats {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.profile-stats button {
+    background-color: #4A4A4A;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 36px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.profile-divider {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.7);
+    margin: 0;
+    width: 100%;
+}
+
+.my-vlogs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.my-vlogs-header h2 {
+    margin: 0;
+    font-size: 26px;
+}
+
+.my-vlogs-header button {
+    background-color: #4A4A4A;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 26px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.my-vlogs-header button img {
+    height: 20px;
+    width: auto;
+}
+
+.my-vlogs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px 28px;
+    width: 100%;
+}
+
+.vlog-Profile-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.vlog-thumbnail-profile {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.vlog-Profile-card>div:not(.vlog-profile-views) {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.vlog-Profile-card h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.vlog-Profile-card button {
+    background: transparent;
+    border: none;
+    color: #FFFFFF;
+    font-size: 20px;
+    line-height: 1;
+    padding: 0 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.vlog-profile-views {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.vlog-profile-views img {
+    height: 12px;
+    width: auto;
+}
+
+.vlog-profile-views p {
+    margin: 0;
+    font-size: 13px;
+}

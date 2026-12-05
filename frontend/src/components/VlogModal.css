@@ -1,0 +1,152 @@
+.vlog-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.vlog-box {
+    position: relative;
+    background-color: #2B4ED6;
+    border-radius: 25px;
+    width: 100%;
+    max-width: 950px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px 60px 35px 50px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: white;
+    box-shadow: 5px 5px 25px rgba(0, 0, 0, 0.35);
+}
+
+.vlog-close {
+    position: absolute;
+    top: 14px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: black;
+    font-size: 32px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.thumbnail-vlog {
+    position: relative;
+    width: 100%;
+}
+
+.thumbnail-vlog img:first-child {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 15px;
+    display: block;
+}
+
+.thumbnail-vlog img:last-child {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 75px;
+    height: 75px;
+    cursor: pointer;
+}
+
+.first-line-vlog {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.first-line-vlog h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.like-button {
+    background: transparent;
+    border: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.like-button img {
+    height: 34px;
+    width: auto;
+    opacity: 0.5;
+}
+
+.like-button.liked img {
+    opacity: 1;
+}
+
+.second-line-vlog {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 14px;
+}
+
+.vlog-tag {
+    background-color: #4D4D4D;
+    color: white;
+    padding: 4px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.vlog-description {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.vlog-comments {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.vlog-comments p {
+    margin: 0;
+    font-size: 15px;
+}
+
+.vlog-comments input {
+    width: 100%;
+    max-width: 600px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+    outline: none;
+    color: white;
+    font-size: 15px;
+    padding-bottom: 6px;
+}
+
+.vlog-comments input::placeholder {
+    color: rgba(255, 255, 255, 0.85);
+}
