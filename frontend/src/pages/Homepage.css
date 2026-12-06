@@ -49,18 +49,6 @@
 
 .hero-jos {
     min-height: 80vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: center;
 }
 
-.footer {
-    display: flex;
-    gap: 25px;
-    padding-bottom: 30px;
-}
 
-.footer img {
-    height: 30px;
-}

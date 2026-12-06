@@ -91,7 +91,7 @@
     font-size: 26px;
 }
 
-.my-vlogs-header button {
+.my-vlogs-header > button {
     background-color: #4A4A4A;
     color: #FFFFFF;
     border: none;
@@ -104,11 +104,6 @@
     align-items: center;
     gap: 8px;
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
-}
-
-.my-vlogs-header button img {
-    height: 20px;
-    width: auto;
 }
 
 .my-vlogs-grid {

@@ -1,4 +1,5 @@
 import './Signin.css'
+import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 
 import mail from '../assets/mail.svg'
@@ -30,7 +31,7 @@ function Signin() {
                             Log In
                         </button>
                     </form>
-                    <p>No account? Press here to <a href="">sign up</a>.</p>
+                    <p>No account? Press here to <Link to="/register">sign up</Link>.</p>
                 </div>
                 
             </div>

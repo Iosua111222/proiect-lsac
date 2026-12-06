@@ -1,0 +1,13 @@
+.footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    width: 100%;
+    gap: 25px;
+    padding: 20px 20px;
+}
+
+.footer img {
+    height: 30px;
+}

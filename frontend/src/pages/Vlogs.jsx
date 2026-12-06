@@ -2,20 +2,18 @@ import './Vlogs.css'
 
 import VlogCard from '../components/VlogCard'
 import VlogModal from '../components/VlogModal'
+import TagFilter from '../components/TagFilter'
 import thumb1 from '../assets/thumb1.png'
 import thumb2 from '../assets/thumb2.png'
-import thumb3 from '../assets/thumb3.png'
 import Navbar from '../components/Navbar'
 import search from '../assets/search.svg'
-import filter from '../assets/filter.svg'
 
 import { useState } from 'react'
 
-function Vlogs({ esteLogat }) {
-    const [arataFiltre, setArataFiltre] = useState(false)
+function Vlogs({ paginaCurenta, esteLogat }) {
     const [textIntrodus, setTextIntrodus] = useState("")
-    const [tagIntrodus, setTagIntrodus] = useState("")
     const [vlogSelectat, setVlogSelectat] = useState(null)
+    const [taguriSelectate, setTaguriSelectate] = useState([])
 
     const vloguri = [
         {
@@ -83,15 +81,16 @@ function Vlogs({ esteLogat }) {
         }
     ]
 
+    const taguriDisponibile = [...new Set(vloguri.flatMap((vlog) => vlog.tags))]
     const vloguriFiltrate = vloguri.filter((vlog) => {
         const potrivireNume = vlog.title.toLowerCase().includes(textIntrodus.toLowerCase())
-        const potrivireTag = tagIntrodus === "" || vlog.tags.some((tag) => tag.toLowerCase().includes(tagIntrodus.toLowerCase()))
+        const potrivireTag = taguriSelectate.length === 0 || vlog.tags.some((tag) => taguriSelectate.includes(tag))
         return potrivireNume && potrivireTag
     })
 
     return (
         <div>
-            <Navbar esteLogat={esteLogat}></Navbar>
+            <Navbar paginaCurenta={paginaCurenta} esteLogat={esteLogat}></Navbar>
 
             <div className='vlogs-background'>
 
@@ -105,20 +104,7 @@ function Vlogs({ esteLogat }) {
                     <section className='vlogs-main'>
                         <h2>VLOGURI IT</h2>
 
-                        <div className='filtre-edit'>
-
-                            <button type="button" className='filters-button' onClick={() => setArataFiltre(!arataFiltre)}>
-                                <img src={filter}></img>
-                                Filters
-                            </button>
-                            {arataFiltre && (
-                                <div className='caseta-filtre'>
-                                    <p>FILTER BY TAGS</p>
-                                    <input type='text' placeholder='Search...' value={tagIntrodus} onChange={(e) => setTagIntrodus(e.target.value)}></input>
-                                </div>
-                            )}
-
-                        </div>
+                        <TagFilter taguriDisponibile={taguriDisponibile} taguriSelectate={taguriSelectate} setTaguriSelectate={setTaguriSelectate}></TagFilter>
 
                         <div className='vlogs-grid'>
                             {vloguriFiltrate.map((vlog) => (

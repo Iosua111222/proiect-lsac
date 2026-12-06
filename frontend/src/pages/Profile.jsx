@@ -3,21 +3,21 @@ import './Profile.css'
 import Navbar from '../components/Navbar'
 import AddVlogModal from '../components/AddVlogModal'
 import VlogModal from '../components/VlogModal'
+import TagFilter from '../components/TagFilter'
 
-import filter from '../assets/filter.svg'
 import thumb1 from '../assets/thumb1.png'
 import thumb2 from '../assets/thumb2.png'
 import viewsProfile from '../assets/views-profile.svg'
 import profilePicture from '../assets/profilePicture.svg'
 
 import { useState } from 'react'
-import { use } from 'react'
 
 
 
 function Profile({ paginaCurenta, esteLogat }) {
     const [arataModal, setArataModal] = useState(false)
     const [vlogSelectat, setVlogSelectat] = useState(null)
+    const [taguriSelectate, setTaguriSelectate] = useState([])
 
     const user = {
         username: "MrLeast",
@@ -87,8 +87,12 @@ function Profile({ paginaCurenta, esteLogat }) {
         }
     ]
 
-
-
+    const taguriDisponibile = [...new Set(myVlogs.flatMap((vlog) => vlog.tags))]
+    const vloguriFiltrate = myVlogs.filter((vlog) => {
+        return (
+            taguriSelectate.length === 0 || vlog.tags.some((tag) => taguriSelectate.includes(tag))
+        )
+    })
 
     return (
         <div>
@@ -116,14 +120,11 @@ function Profile({ paginaCurenta, esteLogat }) {
                     <div className='my-vlogs-header'>
                         <button type='button' onClick={() => setArataModal(true)}>Create Post</button>
                         <h2>My Vlogs</h2>
-                        <button type='button'>
-                            <img src={filter}></img>
-                            Filters
-                        </button>
+                        <TagFilter taguriDisponibile={taguriDisponibile} taguriSelectate={taguriSelectate} setTaguriSelectate={setTaguriSelectate}></TagFilter>
                     </div>
 
                     <div className='my-vlogs-grid'>
-                        {myVlogs.map((vlog) => (
+                        {vloguriFiltrate.map((vlog) => (
                             <div key={vlog.id} className='vlog-Profile-card' onClick={() => setVlogSelectat(vlog)}>
                                 <img src={vlog.thumbnail} className='vlog-thumbnail-profile'></img>
                                 <div>

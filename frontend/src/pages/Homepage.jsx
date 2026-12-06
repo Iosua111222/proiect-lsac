@@ -1,10 +1,6 @@
 import Navbar from "../components/Navbar"
 import './Homepage.css'
 
-import youtube from '../assets/socialmedia/youtube.svg'
-import instagram from '../assets/socialmedia/instagram.svg'
-import facebook from '../assets/socialmedia/facebook.svg'
-import twitch from '../assets/socialmedia/twitch.svg'
 import itvlogs from '../assets/it-vlogs.svg'
 
 function Homepage({ esteLogat }) {
@@ -24,20 +20,7 @@ function Homepage({ esteLogat }) {
                 </section>
 
                 <section className="hero-jos">
-                    <footer className="footer">
-                        <a href="#">
-                            <img src={instagram}></img>
-                        </a>
-                        <a href="#">
-                            <img src={facebook}></img>
-                        </a>
-                        <a href="#">
-                            <img src={youtube}></img>
-                        </a>
-                        <a href="#">
-                            <img src={twitch}></img>
-                        </a>
-                    </footer>
+                    
                 </section>
                 
             </div>
