@@ -1,14 +1,35 @@
 import express from "express"
+import cors from "cors"
+import dotenv from "dotenv"
+
+import mongoose from "mongoose";
+
+import authRoutes from './routes/auth.js'
+
+dotenv.config()
 
 const app = express();
-const port = 8000;
+
+app.use(cors());
+app.use(express.json());
+app.use("/api/auth", authRoutes);
+
+const port = process.env.PORT || 8000;
 
 app.get('/user', (req, res) => {
-    res.send('Hello World');
+    res.send('Hello Word');
 })
 
-// app.post('/user', re)
+const startServer = async () => {
+    try {
+        await mongoose.connect(process.env.MONGO_URI);
+        console.log("Conectat la MongoDB");
+        app.listen(port, () => {
+            console.log('Ceva');
+        })
+    } catch (error) {
+        console.error("Eroare la conectare:", error);
+    }
+};
 
-app.listen(port, () => {
-    console.log('exemplu server');
-})
+startServer();
