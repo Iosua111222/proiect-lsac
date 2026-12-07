@@ -1,8 +1,17 @@
 import './Navbar.css'
 import { Link } from 'react-router-dom'
 import logo from '../assets/logo.svg'
+import { useNavigate } from 'react-router-dom'
 
-function Navbar({ paginaCurenta, esteLogat }) {
+function Navbar({ paginaCurenta }) {
+    const navigate = useNavigate();
+    const esteLogat = localStorage.getItem("token") !== null;
+
+    function handleLogout() {
+        localStorage.removeItem("token");
+        navigate("/login");
+    }
+
     return (
         <div className="header">
             <Link to="/" className="logogroup">
@@ -14,7 +23,7 @@ function Navbar({ paginaCurenta, esteLogat }) {
                 {esteLogat ? (
                     <>
                         <Link to="/profile" className={paginaCurenta === 'profil' ? 'active' : ''}>Profil</Link>
-                        <Link to="/">Logout</Link>
+                        <Link to="/login" onClick={handleLogout}>Logout</Link>
                     </>
                 ) : (
                     <>
